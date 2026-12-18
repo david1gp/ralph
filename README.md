@@ -1,7 +1,7 @@
 # @adaptive-ds/ralph - An autonomous opencode agent
 
-Ralph is an AI that never sleeps. 
-It runs opencode on loop, grinding through tasks until everything's done. 
+Ralph is an AI that never sleeps.
+It runs opencode on loop, grinding through tasks until everything's done.
 Fresh context every iteration. Relentless execution.
 
 **Ralph + taski: The autonomous development engine.**
@@ -29,7 +29,7 @@ Ralph is an autonomous agent that:
 3. Marks the task complete via `taski tasks update --completedAt now`
 4. Repeats until all tasks pass or max iterations reached
 
-Each iteration starts with a clean slate - no context rot, no memory leaks, no drift. 
+Each iteration starts with a clean slate - no context rot, no memory leaks, no drift.
 Just fresh execution on the next piece of work.
 
 ### taski: Task Storage Engine
@@ -40,7 +40,7 @@ taski is the memory of the system. It stores:
 - **Tasks** — Pending work as JSON in `.taski/tasks.json`
 - **Progress** — Completed timestamps and status updates
 
-The `next` command returns a single task or `null`, perfect for agent loops. 
+The `next` command returns a single task or `null`, perfect for agent loops.
 No filtering, no pagination, no complexity.
 
 ---
@@ -67,6 +67,7 @@ bun run ralph --max 10     # Custom iteration limit
 ```
 
 Ralph will run until:
+
 - All tasks are complete, OR
 - Max iterations are reached
 
@@ -172,6 +173,7 @@ taski tasks delete TAC-1
 Stories are saved as individual Markdown files in `.taski/stories/`.
 
 **Filename format:**
+
 ```
 S-{globalId}_{abbr}-{projectId}_{title-slugified}.md
 ```
@@ -182,6 +184,7 @@ S-{globalId}_{abbr}-{projectId}_{title-slugified}.md
 - `title-slugified` — Title with spaces converted to dashes
 
 **Examples:**
+
 ```
 S-001_TAC-001_user-authentication.md
 S-002_ABC-015_add-payment-flow.md

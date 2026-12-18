@@ -1,7 +1,7 @@
 import { join } from "node:path"
+import { createResult, type PromiseResult } from "@adaptive-ds/result"
 import type { ConfigType } from "@/taski/config/ConfigType"
 import { storyFolderPathGet } from "@/taski/stories/logic/storyFolderPathGet"
-import { createResult, type PromiseResult } from "@adaptive-ds/result"
 
 export async function storyPathGet(config: ConfigType, filename: string): PromiseResult<string> {
   if (filename === "") {

@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import type { ConfigType } from "@/taski/config/ConfigType"
 import type { Result } from "@adaptive-ds/result"
+import type { ConfigType } from "@/taski/config/ConfigType"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 export const testTaskiDir = join(__dirname, "..", "..", "..", "..", ".taski-tests")
@@ -89,7 +89,12 @@ export function testBeforeAll(): void {
   mkdirSync(storiesDir, { recursive: true })
   mkdirSync(join(testTaskiDir, "tasks-archive"), { recursive: true })
   // config paths are relative to the taski dir (configLoad resolves them)
-  const fileConfig = { ...getTestConfig(), tasksFile: "tasks.json", tasksArchivedDir: "tasks-archive", storiesFolder: "stories" }
+  const fileConfig = {
+    ...getTestConfig(),
+    tasksFile: "tasks.json",
+    tasksArchivedDir: "tasks-archive",
+    storiesFolder: "stories",
+  }
   writeFileSync(join(testTaskiDir, "taski.json"), JSON.stringify(fileConfig, null, 2))
   for (const [fileName, content] of Object.entries(testStoryFixtures)) {
     writeFileSync(join(storiesDir, fileName), content)

@@ -1,8 +1,8 @@
 import { dirname, join, relative } from "node:path"
+import { createError, type PromiseResult } from "@adaptive-ds/result"
 import { safeParse, summarize } from "valibot"
 import type { ConfigType } from "@/taski/config/ConfigType"
 import { configSchema } from "@/taski/config/configSchema"
-import { createError, type PromiseResult } from "@adaptive-ds/result"
 import { jsonStringifyPretty } from "~utils/json/jsonStringifyPretty"
 
 export async function configSave(config: ConfigType): PromiseResult<void> {
