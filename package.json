@@ -10,7 +10,7 @@
     "format": "biome format --write src package.json tsconfig.json biome.json"
   },
   "peerDependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@adaptive-ds/result": "^0.3.0",
@@ -21,7 +21,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.4",
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "typescript": "^7.1.2"
   },
   "repository": {
     "url": "git+https://github.com/david1gp/ralph.git"
