@@ -7,7 +7,7 @@
     "test": "bun test",
     "test:w": "bun test --watch",
     "release": "bash ./ops/release.sh",
-    "format": "biome format --write src package.json tsconfig.json biome.json"
+    "format": "biome format --write ."
   },
   "engines": {
     "bun": ">=1.1"
@@ -23,7 +23,7 @@
     "valibot": "^1.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
+    "@biomejs/biome": "^2.6.11",
     "@types/bun": "latest",
     "typescript": "^7.1.2"
   },
