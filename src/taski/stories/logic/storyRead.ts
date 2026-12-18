@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs"
+import { createError, createResult, type PromiseResult } from "@adaptive-ds/result"
 import type { ConfigType } from "@/taski/config/ConfigType"
 import { storyFolderPathGet } from "@/taski/stories/logic/storyFolderPathGet"
-import { createError, createResult, type PromiseResult } from "@adaptive-ds/result"
 
 export async function storyRead(config: ConfigType, filename: string): PromiseResult<string> {
   const storiesPathResult = await storyFolderPathGet(config)

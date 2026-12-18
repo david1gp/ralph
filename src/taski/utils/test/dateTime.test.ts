@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { parseDateTime } from "@/taski/utils/dateTime"
 import type { Result } from "@adaptive-ds/result"
+import { parseDateTime } from "@/taski/utils/dateTime"
 
 function assertOk<T>(result: Result<T>): asserts result is Extract<typeof result, { success: true }> {
   if (!result.success) {
@@ -10,7 +10,7 @@ function assertOk<T>(result: Result<T>): asserts result is Extract<typeof result
 
 function assertErr<T>(result: Result<T>): asserts result is Extract<typeof result, { success: false }> {
   if (result.success) {
-    throw new Error(`Expected error but got success`)
+    throw new Error("Expected error but got success")
   }
 }
 

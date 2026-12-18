@@ -1,7 +1,7 @@
+import { createError, createResult, type PromiseResult } from "@adaptive-ds/result"
 import type { ConfigType } from "@/taski/config/ConfigType"
 import { tasksRead } from "@/taski/tasks/logic/tasksRead"
 import { tasksWrite } from "@/taski/tasks/logic/tasksWrite"
-import { createError, createResult, type PromiseResult } from "@adaptive-ds/result"
 
 export async function taskDelete(config: ConfigType, id: string): PromiseResult<boolean> {
   const tasksResult = await tasksRead(config)

@@ -1,9 +1,9 @@
 import { dirname, join } from "node:path"
+import { createError, createResult, type PromiseResult } from "@adaptive-ds/result"
 import { homedir } from "os"
 import { parseJson, pipe, safeParse, string, summarize } from "valibot"
 import type { ConfigType } from "@/taski/config/ConfigType"
 import { configSchema } from "@/taski/config/configSchema"
-import { createError, createResult, type PromiseResult } from "@adaptive-ds/result"
 
 export async function configLoad(configPath?: string): PromiseResult<ConfigType> {
   const triedPaths: string[] = []
@@ -40,7 +40,7 @@ export async function configLoad(configPath?: string): PromiseResult<ConfigType>
     return homedirResult
   }
 
-  return createError("configLoad", `Config file not found`, JSON.stringify(triedPaths))
+  return createError("configLoad", "Config file not found", JSON.stringify(triedPaths))
 }
 
 async function readConfigFromPath(taskiPath: string): PromiseResult<ConfigType> {

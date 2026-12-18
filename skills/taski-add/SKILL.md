@@ -158,12 +158,14 @@ taski tasks create \
 Each criterion must be verifiable, not vague.
 
 ### Good criteria (verifiable):
+
 - "Add `status` column to tasks table with default 'pending'"
 - "Filter dropdown has options: All, Active, Completed"
 - "Clicking delete shows confirmation dialog"
 - "bun --check passes"
 
 ### Bad criteria (vague):
+
 - "Works correctly"
 - "User can do X easily"
 - "Good UX"
