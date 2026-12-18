@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs"
 import type { ConfigType } from "@/taski/config/ConfigType"
 import { storyFolderPathGet } from "@/taski/stories/logic/storyFolderPathGet"
 import { type StoryIdResult, storyIdGenerate } from "@/taski/stories/logic/storyIdGenerate"
-import { createResult, type PromiseResult } from "~result"
+import { createResult, type PromiseResult } from "@adaptive-ds/result"
 
 export interface StoryCreateParams {
   shortTitle: string

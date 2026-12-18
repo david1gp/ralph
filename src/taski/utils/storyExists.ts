@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs"
 import type { ConfigType } from "@/taski/config/ConfigType"
 import { storyPathGet } from "@/taski/stories/logic/storyPathGet"
-import { createError, type PromiseResult } from "~result"
+import { createError, type PromiseResult } from "@adaptive-ds/result"
 
 export async function storyExists(config: ConfigType, storyValue: string): PromiseResult<string> {
   if (storyValue === "") {

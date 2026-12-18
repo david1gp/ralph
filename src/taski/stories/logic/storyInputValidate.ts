@@ -1,5 +1,5 @@
 import { stat } from "node:fs/promises"
-import type { PromiseResult, Result } from "~result"
+import type { PromiseResult, Result } from "@adaptive-ds/result"
 
 export interface StoryTitleResult {
   success: boolean

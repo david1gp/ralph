@@ -13,7 +13,7 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
-    "@adaptive-ds/result": "^0.3.0",
+    "@adaptive-ds/result": "^0.6.0",
     "@adaptive-ds/utils": "^0.10.0",
     "@stricli/core": "^1.2.5",
     "ms": "^2.1.3",

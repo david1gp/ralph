@@ -1,5 +1,5 @@
 import { safeParse } from "valibot"
-import { createError, createResult, type Result } from "~result"
+import { createError, createResult, type Result } from "@adaptive-ds/result"
 import { dateTimeSchema } from "~utils/valibot/dateTimeSchema"
 
 export function parseDateTime(value: string): Result<string> | undefined {
