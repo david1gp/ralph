@@ -31,6 +31,14 @@ function installationTypeResolve(executableTarget: string | undefined): string {
   return "unknown"
 }
 
+function enginesRequirementsRender(): string {
+  const engines = Reflect.get(pkg, "engines")
+  if (typeof engines !== "object" || engines === null) return ""
+  return Object.entries(engines)
+    .map(([runtime, requirement]) => `${runtime} ${String(requirement)}`)
+    .join(", ")
+}
+
 function authorResolve(): string {
   const author = Reflect.get(pkg, "author")
   if (typeof author === "string") return author
@@ -49,9 +57,7 @@ export function cliVersionOutputRender(cliName: string, verbose: boolean): strin
   if (!verbose) return `${pkg.version}\n`
 
   const executable = executableResolve()
-  const requirements = Object.entries(pkg.engines ?? {})
-    .map(([runtime, requirement]) => `${runtime} ${requirement}`)
-    .join(", ")
+  const requirements = enginesRequirementsRender()
   const runtime = typeof Bun === "undefined" ? `${process.release.name} ${process.version}` : `bun ${Bun.version}`
   const project = pkg.homepage ?? pkg.repository.url
 
