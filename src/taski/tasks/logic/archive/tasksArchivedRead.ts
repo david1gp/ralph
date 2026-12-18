@@ -5,7 +5,7 @@ import type { ConfigType } from "@/taski/config/ConfigType"
 import type { TaskType } from "@/taski/tasks/data/TaskType"
 import { taskSchema } from "@/taski/tasks/data/taskSchema"
 import { taskArchivedDirPathGet } from "@/taski/tasks/logic/archive/taskArchivedDirPathGet"
-import { createError, createResult, type PromiseResult } from "~result"
+import { createError, createResult, type PromiseResult } from "@adaptive-ds/result"
 
 export async function tasksArchivedRead(config: ConfigType, yearMonth: string): PromiseResult<TaskType[]> {
   const dirResult = await taskArchivedDirPathGet(config)

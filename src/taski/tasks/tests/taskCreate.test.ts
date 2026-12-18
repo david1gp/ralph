@@ -4,7 +4,7 @@ import type { TaskType } from "@/taski/tasks/data/TaskType"
 import { taskCreate } from "@/taski/tasks/logic/taskCreate"
 import { tasksRead } from "@/taski/tasks/logic/tasksRead"
 import { getTestConfig, resetTasksFile, testAfterAll, testBeforeAll } from "@/taski/utils/test/testHelpers"
-import type { Result } from "~result"
+import type { Result } from "@adaptive-ds/result"
 
 function assertOk<T>(result: Result<T>): asserts result is Extract<typeof result, { success: true }> {
   if (!result.success) {

@@ -79,7 +79,7 @@ test("taskFindNext with same priority returns first in list", async () => {
   expect(result.data!.id).toBe("T1")
 })
 
-test("taskFindNext higher priority wins over lower", async () => {
+test("taskFindNext lowest priority number wins over higher", async () => {
   const tasksContent = jsonStringifyPretty([
     {
       id: "LOW",
@@ -116,5 +116,5 @@ test("taskFindNext higher priority wins over lower", async () => {
   const result = await taskFindNext(testConfig)
   expect(result.success).toBe(true)
   assertOk(result)
-  expect(result.data!.id).toBe("HIGH")
+  expect(result.data!.id).toBe("LOW")
 })
