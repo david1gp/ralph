@@ -1,8 +1,8 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import type { ConfigType } from "@/taski/config/ConfigType"
-import type { Result } from "~result"
+import type { Result } from "@adaptive-ds/result"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 export const testTaskiDir = join(__dirname, "..", "..", "..", "..", ".taski-tests")
@@ -41,13 +41,60 @@ function getDefaultTestTasks(): string {
 ]`
 }
 
+const storyReadFixture = `# Story: Taski CLI Tool
+
+## Description
+
+Command line tool for managing tasks and stories.
+
+## Goals
+
+- Create a fully functional CLI tool for task/story management
+- Implement type-safe schemas with valibot validation
+
+## User Tasks
+
+### S-001: Create tasks
+
+### S-002: Read tasks
+
+### S-003: Archive tasks
+`
+
+const storyExistsFixture = `# Story: Exists
+
+## Description
+
+Fixture story for storyExists tests.
+`
+
+const storyListFixture = `# Story: List
+
+## Description
+
+Fixture story for storiesList tests.
+`
+
+const testStoryFixtures: Record<string, string> = {
+  "storyRead.md": storyReadFixture,
+  "storyExists.md": storyExistsFixture,
+  "listStories.md": storyListFixture,
+  "test-story-1.md": "# Story: Test Story 1\n\n## Description\n\nFixture story 1.\n",
+  "test-story-2.md": "# Story: Test Story 2\n\n## Description\n\nFixture story 2.\n",
+}
+
+// Seeds the gitignored test data dir from canonical fixtures, so every test file starts from the same state.
 export function testBeforeAll(): void {
-  if (!existsSync(testTaskiDir)) {
-    throw new Error(`.taski directory does not exist: ${testTaskiDir}`)
+  const storiesDir = join(testTaskiDir, "stories")
+  mkdirSync(storiesDir, { recursive: true })
+  mkdirSync(join(testTaskiDir, "tasks-archive"), { recursive: true })
+  // config paths are relative to the taski dir (configLoad resolves them)
+  const fileConfig = { ...getTestConfig(), tasksFile: "tasks.json", tasksArchivedDir: "tasks-archive", storiesFolder: "stories" }
+  writeFileSync(join(testTaskiDir, "taski.json"), JSON.stringify(fileConfig, null, 2))
+  for (const [fileName, content] of Object.entries(testStoryFixtures)) {
+    writeFileSync(join(storiesDir, fileName), content)
   }
-  if (!existsSync(originalTasksPath)) {
-    writeFileSync(originalTasksPath, getDefaultTestTasks())
-  }
+  writeFileSync(originalTasksPath, getDefaultTestTasks())
   originalContent = readFileSync(originalTasksPath, "utf-8")
 }
 
