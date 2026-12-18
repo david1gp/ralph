@@ -9,6 +9,9 @@
     "release": "bash ./ops/release.sh",
     "format": "biome format --write src package.json tsconfig.json biome.json"
   },
+  "engines": {
+    "bun": ">=1.1"
+  },
   "peerDependencies": {
     "typescript": "^7.1.2"
   },
